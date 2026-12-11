@@ -4407,6 +4407,8 @@ const OrchestrationV2InternalCommand = Schema.Union([
   Schema.Struct({
     type: Schema.Literal("delegated_task.remote.complete"),
     commandId: CommandId,
+    // A retry of a selective cancel must still target only this run on the peer.
+    cancelledRunId: Schema.optional(RunId),
     parentThreadId: ThreadId,
     taskId: NodeId,
     status: Schema.Literals(["completed", "failed", "cancelled", "interrupted"]),
